@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Safari Garage</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="logo" viewBox="0 0 100 110">
+  <g fill="none" stroke="#5A0F18" stroke-width="3" stroke-linecap="round">
+   <path d="M30 40C14 30 12 14 18 4M22 22C16 22 12 18 11 14M70 40C86 30 88 14 82 4M78 22C84 22 88 18 89 14"/>
+  </g>
+  <path d="M30 42 50 24 70 42Z" fill="#5A0F18"/>
+  <circle cx="50" cy="68" r="38" fill="none" stroke="#5A0F18" stroke-width="9" stroke-dasharray="9 9.9"/>
+  <circle cx="50" cy="68" r="34" fill="#5A0F18"/>
+  <circle cx="50" cy="68" r="27" fill="none" stroke="#A07A3C" stroke-width="2.5"/>
+  <circle cx="50" cy="68" r="24" fill="#fff"/>
+  <path d="M32 72c0-5 4-8 12-9l8-6c6-1 12 0 16 4l4 3c1 3 1 6-1 8H34c-2 0-2-1-2-0z" fill="#5A0F18"/>
+  <circle cx="44" cy="77" r="4" fill="#fff" stroke="#5A0F18" stroke-width="2"/>
+  <circle cx="64" cy="77" r="4" fill="#fff" stroke="#5A0F18" stroke-width="2"/>
+ </symbol>
+</svg>
+
+<div id="app">
+
+<!-- SPLASH -->
+<section class="screen active" id="splash">
+ <div class="lockup" id="lockup">
+  <svg class="mark"><use href="#logo"/></svg>
+  <i class="bar"></i>
+  <div class="wm"><span>SAFARI<br>GARAGE</span></div>
+ </div>
+</section>
+
+<!-- SIGN UP TABLE -->
+<section class="screen" id="signup">
+ <div class="scroll su">
+  <svg class="mark" viewBox="0 0 100 110"><use href="#logo"/></svg>
+  <h1 class="brand">SAFARI<br>GARAGE</h1>
+  <p class="su-sub">Selamat datang! Isi data singkat dulu ya</p>
+  <div class="su-card">
+   <label for="inName">Name :</label>
+   <input id="inName" type="text" placeholder="Nama kamu" autocomplete="off">
+   <label for="inTable">Table Number :</label>
+   <input id="inTable" type="number" inputmode="numeric" min="1" max="99" placeholder="Contoh: 4">
+   <p class="err" id="suErr"></p>
+   <button class="btn-or" id="btnConfirm">Confirm</button>
+  </div>
+ </div>
+</section>
+
+<!-- MENU -->
+<section class="screen" id="menu">
+ <div class="scroll" id="menuScroll">
+  <div class="hero">
+   <small>EST. COFFEE &amp; BAKEHOUSE</small>
+   <h1 class="brand">SAFARI<br>GARAGE</h1>
+   <div class="open"><i class="dot g"></i>Open Today<i class="dot"></i>07.00 - 22.00</div>
+  </div>
+  <div class="sheet">
+   <div class="sheet-top"><h2>OUR MENU</h2><span class="pill" id="count">6 Items</span></div>
+   <p class="tagline">handcrafted coffee &amp; freshly baked pastries</p>
+   <div class="tabs"><button class="on" data-tab="coffee">Coffee</button><button data-tab="bakery">Bakery</button></div>
+   <div id="list"></div>
+  </div>
+ </div>
+ <div class="cartbar" id="cartbar"><span class="num" id="cNum">0</span><b>Selected Items</b><em id="cTot">Rp 0</em><span class="chev">›</span></div>
+</section>
+
+<!-- DETAIL -->
+<section class="screen" id="detail">
+ <button class="backf" id="dBack">‹ Back</button>
+ <div class="scroll" id="dBody"></div>
+ <div class="addbar">
+  <div class="stepper"><button id="dMinus">−</button><span id="dQty">1</span><button id="dPlus">+</button></div>
+  <b>Add to order :</b><span class="chip-t" id="dTot">Rp 0</span><span class="chev">›</span>
+ </div>
+</section>
+
+<!-- CHECKOUT -->
+<section class="screen" id="checkout">
+ <header class="ckh">
+  <button class="back" id="cBack">‹ Back</button>
+  <div><small>SAFARI GARAGE</small><h1>CHECK OUT</h1></div>
+  <span class="tbl" id="cTable">table 4</span>
+ </header>
+ <div class="scroll ck">
+  <div class="os-h"><h2>order summary</h2><span id="osCount">0 items • dine in</span></div>
+  <div class="box" id="osBox"></div>
+  <h2 class="pm">Payment Method</h2>
+  <p class="hint">*choose a payment method that's convenient for you</p>
+  <div class="pay" id="payQris">
+   <div class="pay-h"><i class="qri"></i><div><b>QRIS</b><span class="inst">instant</span><p>Scan &amp; instantly (GoPay, OVO, Dana, BCA, dll)</p></div><i class="radio"></i></div>
+   <div class="pay-b">
+    <hr><div class="qr" id="qr"></div>
+    <p class="qrt">Scan kode QR di atas menggunakan aplikasi E-wallet atau mobile banking Anda yang miliki senilai <b id="qrAmt"></b></p>
+    <button class="dl" id="dl">⭳ Download QRIS</button>
+   </div>
+  </div>
+  <div class="pay" id="payCash">
+   <div class="pay-h"><i class="qri"></i><div><b>Cash</b><span class="inst2">(pay to waiters)</span><p>pay cash directly at your table</p></div><i class="radio"></i></div>
+   <div class="pay-b">
+    <hr><h4>choose your cash condition :</h4>
+    <div class="opt on" data-c="exact"><i class="radio"></i><div><b>Uang Pas (Exact Amout)</b><p>Siapkan uang pas senilai <strong class="amt"></strong>. waiters akan menuju ke table anda untuk menerima pembayaran uang pas anda</p></div></div>
+    <div class="opt" data-c="change"><i class="radio"></i><div><b>Uang Tidak Pas (butuh kembalian)</b><p>Tulis nominal uang agar waiters membawakan kembalian kepada anda :</p><input id="cashIn" inputmode="numeric" placeholder="write here....."></div></div>
+   </div>
+  </div>
+  <p class="err c" id="ckErr"></p>
+ </div>
+ <div class="paybar"><div><small>TOTAL PAYMENT</small><b class="amt">Rp 0</b></div><button class="btn-or" id="btnOrder">Confirm Order</button></div>
+ <div class="modal" id="modal"><div class="mbox"><h3>Are you sure to<br>remove this :</h3><p id="mItem"></p><div class="mact"><button id="mNo">Hell Nah</button><i></i><button id="mYes">Yes sirr..</button></div></div></div>
+</section>
+
+<!-- THANK YOU -->
+<section class="screen" id="thanks">
+ <div class="scroll ty">
+  <h1 class="brand dark">SAFARI<br>GARAGE</h1>
+  <svg class="ok" viewBox="0 0 100 100"><path d="M50 6l10 7 12-1 5 11 11 6-1 12 7 10-7 10 1 12-11 6-5 11-12-1-10 7-10-7-12 1-5-11-11-6 1-12-7-10 7-10-1-12 11-6 5-11 12 1z" fill="none" stroke="#000" stroke-width="7" stroke-linejoin="round"/><path d="M33 52l12 12 23-25" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2>Thank You So Much...</h2>
+  <p class="tys">Your order is being prepared and will be delivered to your table soon</p>
+  <div class="rcpt">
+   <div class="r1"><span id="tNo">Order No : #ID-000-01</span><b id="tTbl">Table 04</b></div>
+   <div class="r2"><b>Total Paid</b><b id="tTot"></b></div>
+   <div class="r3"><b id="tMet"></b><i id="tDone">Done</i></div>
+   <p>Thank you for visiting Safari Garage<br>hope you enjoy the coffee nicely and the place comfortably</p>
+  </div>
+ </div>
+ <button class="longbtn" id="toMenu">Back to Menupage</button>
+</section>
+
+<div class="toast" id="toast"></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
